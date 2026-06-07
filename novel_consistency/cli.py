@@ -54,6 +54,9 @@ def main():
     report_parser.add_argument("--new-only", action="store_true", help="只检查新增内容")
     report_parser.add_argument("--severity", choices=["error", "warning", "info", "all"], default="all", help="按严重程度筛选")
     report_parser.add_argument("--type", help="按问题类型筛选")
+    report_parser.add_argument("--file", help="按文件筛选（支持部分文件名匹配）")
+    report_parser.add_argument("--chapter", help="按章节标题筛选（支持部分标题匹配）")
+    report_parser.add_argument("--format", choices=["text", "json", "markdown"], default="text", help="输出格式")
 
     args = parser.parse_args()
 

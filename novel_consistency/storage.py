@@ -187,6 +187,15 @@ def save_scan_result(result: ScanResult, scanned_files: List[str] = None):
             chars_dict[name] = character_to_dict(existing)
         else:
             chars_dict[name] = character_to_dict(char)
+    
+    chars_to_remove = []
+    for name, char_dict in chars_dict.items():
+        char = dict_to_character(char_dict)
+        has_appearances = any(a[0] not in scanned_file_set for a in char.appearances)
+        if not has_appearances and name not in result.characters:
+            chars_to_remove.append(name)
+    for name in chars_to_remove:
+        del chars_dict[name]
     data["characters"] = chars_dict
 
     terms_dict = {}
@@ -204,6 +213,15 @@ def save_scan_result(result: ScanResult, scanned_files: List[str] = None):
             terms_dict[word] = term_to_dict(existing)
         else:
             terms_dict[word] = term_to_dict(term_item)
+    
+    terms_to_remove = []
+    for word, term_dict in terms_dict.items():
+        term = dict_to_term(term_dict)
+        has_occurrences = any(o[0] not in scanned_file_set for o in term.occurrences)
+        if not has_occurrences and word not in result.terms:
+            terms_to_remove.append(word)
+    for word in terms_to_remove:
+        del terms_dict[word]
     data["terms"] = terms_dict
 
     data["time_events"] = [e for e in data["time_events"] if dict_to_time_event(e).file not in scanned_file_set]
@@ -257,4 +275,52 @@ def set_scanned_file(file_path: str, line_count: int):
     if "scanned_files" not in data:
         data["scanned_files"] = {}
     data["scanned_files"][file_path] = line_count
+    save_data(data)
+
+
+def clear_file_data(deleted_files: List[str]):
+    data = load_data()
+    deleted_file_set = set(deleted_files)
+
+    for name, char_dict in list(data["characters"].items()):
+        char = dict_to_character(char_dict)
+        char.appearances = [a for a in char.appearances if a[0] not in deleted_file_set]
+        filtered_chapters = []
+        for c in char.chapters:
+            if isinstance(c, tuple):
+                if c[0] not in deleted_file_set:
+                    filtered_chapters.append(c)
+            elif isinstance(c, str):
+                chapter_found = False
+                for ch in data["chapters"]:
+                    chapter = dict_to_chapter(ch)
+                    if chapter.title == c and chapter.file in deleted_file_set:
+                        chapter_found = True
+                        break
+                if not chapter_found:
+                    filtered_chapters.append(c)
+            else:
+                filtered_chapters.append(c)
+        char.chapters = filtered_chapters
+        if not char.appearances:
+            del data["characters"][name]
+        else:
+            data["characters"][name] = character_to_dict(char)
+
+    for word, term_dict in list(data["terms"].items()):
+        term = dict_to_term(term_dict)
+        term.occurrences = [o for o in term.occurrences if o[0] not in deleted_file_set]
+        if not term.occurrences:
+            del data["terms"][word]
+        else:
+            data["terms"][word] = term_to_dict(term)
+
+    data["time_events"] = [e for e in data["time_events"] if dict_to_time_event(e).file not in deleted_file_set]
+    data["chapters"] = [c for c in data["chapters"] if dict_to_chapter(c).file not in deleted_file_set]
+    data["issues"] = [i for i in data["issues"] if dict_to_issue(i).file not in deleted_file_set]
+
+    for f in deleted_files:
+        if f in data.get("scanned_files", {}):
+            del data["scanned_files"][f]
+
     save_data(data)

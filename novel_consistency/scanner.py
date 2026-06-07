@@ -357,9 +357,23 @@ def scan_path(path: str, output_file: str = None, new_only: bool = False) -> Sca
 
     existing_data = load_data()
     baseline_scanned_files = dict(existing_data.get("scanned_files", {}))
+    
+    deleted_files = []
+    for scanned_file in baseline_scanned_files:
+        if scanned_file not in files:
+            deleted_files.append(scanned_file)
+    
+    if deleted_files:
+        from .storage import clear_file_data
+        clear_file_data(deleted_files)
+        existing_data = load_data()
+        baseline_scanned_files = dict(existing_data.get("scanned_files", {}))
+    
     result = ScanResult()
 
     print(f"开始扫描 {len(files)} 个文件...")
+    if deleted_files:
+        print(f"检测到已删除文件 {len(deleted_files)} 个，正在清理旧数据...")
     for file_path in files:
         print(f"  扫描: {os.path.basename(file_path)}")
         scan_file(file_path, result, existing_data, new_only)
