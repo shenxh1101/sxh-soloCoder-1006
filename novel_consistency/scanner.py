@@ -3,7 +3,7 @@ import os
 from typing import Dict, List, Tuple, Optional
 from .models import Character, Term, TimeEvent, Chapter, ScanResult, Issue, Severity
 from .utils import read_file, get_manuscript_files, extract_chapter_title, parse_date, get_season
-from .storage import get_scanned_files, set_scanned_file, load_data
+from .storage import get_scanned_files, set_scanned_file, load_data, save_data
 
 
 NAME_PREFIXES = ["小", "大", "老", "阿", "某", "先", "小", "少", "公", "婆", "爷", "奶", "哥", "姐", "弟", "妹", "叔", "伯", "婶", "姨", "舅", "姑"]
@@ -358,6 +358,9 @@ def scan_path(path: str, output_file: str = None, new_only: bool = False) -> Sca
     existing_data = load_data()
     baseline_scanned_files = dict(existing_data.get("scanned_files", {}))
     
+    existing_data["baseline_scanned_files"] = baseline_scanned_files
+    save_data(existing_data)
+    
     deleted_files = []
     for scanned_file in baseline_scanned_files:
         if scanned_file not in files:
@@ -367,7 +370,6 @@ def scan_path(path: str, output_file: str = None, new_only: bool = False) -> Sca
         from .storage import clear_file_data
         clear_file_data(deleted_files)
         existing_data = load_data()
-        baseline_scanned_files = dict(existing_data.get("scanned_files", {}))
     
     result = ScanResult()
 
@@ -392,7 +394,7 @@ def scan_path(path: str, output_file: str = None, new_only: bool = False) -> Sca
     print(f"  发现问题: {len(result.issues)} 个")
 
     from .storage import save_scan_result
-    save_scan_result(result, files)
+    save_scan_result(result, files, baseline_scanned_files)
 
     if output_file:
         import json

@@ -1,7 +1,7 @@
 {
   "characters": {
-    "客官": {
-      "name": "客官",
+    "小二说": {
+      "name": "小二说",
       "aliases": [],
       "relationships": {},
       "first_appearance": [
@@ -19,8 +19,8 @@
       ],
       "age": null
     },
-    "小二说": {
-      "name": "小二说",
+    "客官": {
+      "name": "客官",
       "aliases": [],
       "relationships": {},
       "first_appearance": [
@@ -43,11 +43,12 @@
       "aliases": [],
       "relationships": {},
       "first_appearance": [
-        "test_manuscript\\第一章 初入江湖.txt",
-        15
+        "test_manuscript\\第三章 退隐江湖.txt",
+        4
       ],
       "chapters": [
         "初入江湖",
+        "名震江湖",
         "退隐江湖"
       ],
       "appearances": [
@@ -66,6 +67,14 @@
         [
           "test_manuscript\\第三章 退隐江湖.txt",
           53
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          26
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          61
         ],
         [
           "test_manuscript\\第一章 初入江湖.txt",
@@ -178,6 +187,90 @@
         [
           "test_manuscript\\第三章 退隐江湖.txt",
           66
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          69
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          73
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          77
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          82
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          87
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          4
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          12
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          16
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          18
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          21
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          29
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          33
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          39
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          40
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          43
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          46
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          48
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          51
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          54
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          57
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          66
         ]
       ],
       "age": 25
@@ -243,33 +336,6 @@
       ],
       "age": null
     },
-    "风道长": {
-      "name": "风道长",
-      "aliases": [],
-      "relationships": {},
-      "first_appearance": [
-        "test_manuscript\\第一章 初入江湖.txt",
-        31
-      ],
-      "chapters": [
-        "初入江湖"
-      ],
-      "appearances": [
-        [
-          "test_manuscript\\第一章 初入江湖.txt",
-          31
-        ],
-        [
-          "test_manuscript\\第一章 初入江湖.txt",
-          28
-        ],
-        [
-          "test_manuscript\\第一章 初入江湖.txt",
-          29
-        ]
-      ],
-      "age": null
-    },
     "道长答": {
       "name": "道长答",
       "aliases": [],
@@ -285,6 +351,38 @@
         [
           "test_manuscript\\第一章 初入江湖.txt",
           31
+        ]
+      ],
+      "age": null
+    },
+    "风道长": {
+      "name": "风道长",
+      "aliases": [],
+      "relationships": {},
+      "first_appearance": [
+        "test_manuscript\\第一章 初入江湖.txt",
+        28
+      ],
+      "chapters": [
+        "初入江湖",
+        "名震江湖"
+      ],
+      "appearances": [
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          31
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          28
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          29
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          64
         ]
       ],
       "age": null
@@ -332,11 +430,12 @@
       "aliases": [],
       "relationships": {},
       "first_appearance": [
-        "test_manuscript\\第一章 初入江湖.txt",
-        50
+        "test_manuscript\\第二章 名震江湖.txt",
+        5
       ],
       "chapters": [
-        "初入江湖"
+        "初入江湖",
+        "名震江湖"
       ],
       "appearances": [
         [
@@ -350,6 +449,22 @@
         [
           "test_manuscript\\第一章 初入江湖.txt",
           64
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          5
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          21
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          23
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          39
         ]
       ],
       "age": null
@@ -359,16 +474,21 @@
       "aliases": [],
       "relationships": {},
       "first_appearance": [
-        "test_manuscript\\第一章 初入江湖.txt",
-        54
+        "test_manuscript\\第二章 名震江湖.txt",
+        40
       ],
       "chapters": [
-        "初入江湖"
+        "初入江湖",
+        "名震江湖"
       ],
       "appearances": [
         [
           "test_manuscript\\第一章 初入江湖.txt",
           54
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          40
         ]
       ],
       "age": null
@@ -397,11 +517,12 @@
       "aliases": [],
       "relationships": {},
       "first_appearance": [
-        "test_manuscript\\第一章 初入江湖.txt",
-        55
+        "test_manuscript\\第二章 名震江湖.txt",
+        34
       ],
       "chapters": [
-        "初入江湖"
+        "初入江湖",
+        "名震江湖"
       ],
       "appearances": [
         [
@@ -419,6 +540,122 @@
         [
           "test_manuscript\\第一章 初入江湖.txt",
           57
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          34
+        ]
+      ],
+      "age": null
+    },
+    "慕容雪": {
+      "name": "慕容雪",
+      "aliases": [],
+      "relationships": {
+        "女儿": "慕容复"
+      },
+      "first_appearance": [
+        "test_manuscript\\第一章 初入江湖.txt",
+        17
+      ],
+      "chapters": [
+        "初入江湖",
+        "退隐江湖"
+      ],
+      "appearances": [
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          17
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          18
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          20
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          26
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          33
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          41
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          45
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          57
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          65
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          74
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          79
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          84
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          89
+        ]
+      ],
+      "age": 45
+    },
+    "慕容复": {
+      "name": "慕容复",
+      "aliases": [],
+      "relationships": {
+        "母亲": "慕容雪"
+      },
+      "first_appearance": [
+        "test_manuscript\\第一章 初入江湖.txt",
+        18
+      ],
+      "chapters": [
+        "初入江湖",
+        "名震江湖"
+      ],
+      "appearances": [
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          18
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          23
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          57
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          62
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          58
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          60
         ]
       ],
       "age": null
@@ -455,12 +692,17 @@
         11
       ],
       "chapters": [
+        "名震江湖",
         "退隐江湖"
       ],
       "appearances": [
         [
           "test_manuscript\\第三章 退隐江湖.txt",
           11
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          16
         ]
       ],
       "age": null
@@ -489,10 +731,11 @@
       "aliases": [],
       "relationships": {},
       "first_appearance": [
-        "test_manuscript\\第三章 退隐江湖.txt",
-        28
+        "test_manuscript\\第二章 名震江湖.txt",
+        12
       ],
       "chapters": [
+        "名震江湖",
         "退隐江湖"
       ],
       "appearances": [
@@ -501,8 +744,28 @@
           28
         ],
         [
+          "test_manuscript\\第二章 名震江湖.txt",
+          26
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          29
+        ],
+        [
           "test_manuscript\\第三章 退隐江湖.txt",
           18
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          12
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          16
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          23
         ]
       ],
       "age": null
@@ -515,9 +778,10 @@
       },
       "first_appearance": [
         "test_manuscript\\第三章 退隐江湖.txt",
-        29
+        5
       ],
       "chapters": [
+        "名震江湖",
         "退隐江湖"
       ],
       "appearances": [
@@ -528,6 +792,18 @@
         [
           "test_manuscript\\第三章 退隐江湖.txt",
           52
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          24
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          27
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          30
         ],
         [
           "test_manuscript\\第三章 退隐江湖.txt",
@@ -564,6 +840,58 @@
         [
           "test_manuscript\\第三章 退隐江湖.txt",
           62
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          70
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          78
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          83
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          88
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          12
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          13
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          15
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          18
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          21
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          46
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          53
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          57
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          66
         ]
       ],
       "age": 30
@@ -574,15 +902,20 @@
       "relationships": {},
       "first_appearance": [
         "test_manuscript\\第三章 退隐江湖.txt",
-        52
+        10
       ],
       "chapters": [
+        "名震江湖",
         "退隐江湖"
       ],
       "appearances": [
         [
           "test_manuscript\\第三章 退隐江湖.txt",
           52
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          53
         ],
         [
           "test_manuscript\\第三章 退隐江湖.txt",
@@ -595,6 +928,14 @@
         [
           "test_manuscript\\第三章 退隐江湖.txt",
           41
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          15
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          24
         ]
       ],
       "age": null
@@ -605,7 +946,7 @@
       "relationships": {},
       "first_appearance": [
         "test_manuscript\\第三章 退隐江湖.txt",
-        54
+        31
       ],
       "chapters": [
         "退隐江湖"
@@ -634,26 +975,130 @@
       ],
       "age": 8
     },
-    "慕容雪": {
-      "name": "慕容雪",
+    "苏墨": {
+      "name": "苏墨",
       "aliases": [],
       "relationships": {
-        "女儿": "慕容复"
+        "母亲": "苏雨桐"
       },
-      "first_appearance": null,
-      "chapters": [],
-      "appearances": [],
-      "age": 45
+      "first_appearance": [
+        "test_manuscript\\第二章 名震江湖.txt",
+        18
+      ],
+      "chapters": [
+        "名震江湖"
+      ],
+      "appearances": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          18
+        ]
+      ],
+      "age": null
     },
-    "慕容复": {
-      "name": "慕容复",
+    "云飞又": {
+      "name": "云飞又",
       "aliases": [],
-      "relationships": {
-        "母亲": "慕容雪"
-      },
-      "first_appearance": null,
-      "chapters": [],
-      "appearances": [],
+      "relationships": {},
+      "first_appearance": [
+        "test_manuscript\\第二章 名震江湖.txt",
+        29
+      ],
+      "chapters": [
+        "名震江湖"
+      ],
+      "appearances": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          29
+        ]
+      ],
+      "age": null
+    },
+    "暗夜": {
+      "name": "暗夜",
+      "aliases": [],
+      "relationships": {},
+      "first_appearance": [
+        "test_manuscript\\第二章 名震江湖.txt",
+        36
+      ],
+      "chapters": [
+        "名震江湖"
+      ],
+      "appearances": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          40
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          36
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          37
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          39
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          43
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          48
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          49
+        ]
+      ],
+      "age": 50
+    },
+    "轻声": {
+      "name": "轻声",
+      "aliases": [],
+      "relationships": {},
+      "first_appearance": [
+        "test_manuscript\\第三章 退隐江湖.txt",
+        19
+      ],
+      "chapters": [
+        "退隐江湖",
+        "名震江湖"
+      ],
+      "appearances": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          53
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          19
+        ]
+      ],
+      "age": null
+    },
+    "抚须笑": {
+      "name": "抚须笑",
+      "aliases": [],
+      "relationships": {},
+      "first_appearance": [
+        "test_manuscript\\第二章 名震江湖.txt",
+        64
+      ],
+      "chapters": [
+        "名震江湖"
+      ],
+      "appearances": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          64
+        ]
+      ],
       "age": null
     }
   },
@@ -717,8 +1162,8 @@
         ]
       ]
     },
-    "他需要在城": {
-      "word": "他需要在城",
+    "下的青阳城": {
+      "word": "下的青阳城",
       "category": "地名",
       "description": "",
       "occurrences": [
@@ -728,8 +1173,8 @@
         ]
       ]
     },
-    "下的青阳城": {
-      "word": "下的青阳城",
+    "他需要在城": {
+      "word": "他需要在城",
       "category": "地名",
       "description": "",
       "occurrences": [
@@ -747,17 +1192,6 @@
         [
           "test_manuscript\\第一章 初入江湖.txt",
           17
-        ]
-      ]
-    },
-    "是慕容山庄": {
-      "word": "是慕容山庄",
-      "category": "地名",
-      "description": "",
-      "occurrences": [
-        [
-          "test_manuscript\\第一章 初入江湖.txt",
-          23
         ]
       ]
     },
@@ -787,8 +1221,19 @@
         ]
       ]
     },
-    "前往落霞山": {
-      "word": "前往落霞山",
+    "是慕容山庄": {
+      "word": "是慕容山庄",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          23
+        ]
+      ]
+    },
+    "开了青阳城": {
+      "word": "开了青阳城",
       "category": "地名",
       "description": "",
       "occurrences": [
@@ -798,8 +1243,8 @@
         ]
       ]
     },
-    "开了青阳城": {
-      "word": "开了青阳城",
+    "前往落霞山": {
+      "word": "前往落霞山",
       "category": "地名",
       "description": "",
       "occurrences": [
@@ -853,28 +1298,6 @@
         ]
       ]
     },
-    "处神秘的洞": {
-      "word": "处神秘的洞",
-      "category": "地名",
-      "description": "",
-      "occurrences": [
-        [
-          "test_manuscript\\第一章 初入江湖.txt",
-          37
-        ]
-      ]
-    },
-    "名为幽冥洞": {
-      "word": "名为幽冥洞",
-      "category": "地名",
-      "description": "",
-      "occurrences": [
-        [
-          "test_manuscript\\第一章 初入江湖.txt",
-          37
-        ]
-      ]
-    },
     "落霞山": {
       "word": "落霞山",
       "category": "地名",
@@ -899,6 +1322,28 @@
         [
           "test_manuscript\\第一章 初入江湖.txt",
           60
+        ]
+      ]
+    },
+    "处神秘的洞": {
+      "word": "处神秘的洞",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          37
+        ]
+      ]
+    },
+    "名为幽冥洞": {
+      "word": "名为幽冥洞",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          37
         ]
       ]
     },
@@ -929,6 +1374,22 @@
         [
           "test_manuscript\\第一章 初入江湖.txt",
           64
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          5
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          21
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          23
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          39
         ]
       ]
     },
@@ -1009,8 +1470,8 @@
         ]
       ]
     },
-    "与黑衣": {
-      "word": "与黑衣",
+    "她手持软剑": {
+      "word": "她手持软剑",
       "category": "道具",
       "description": "",
       "occurrences": [
@@ -1020,8 +1481,8 @@
         ]
       ]
     },
-    "她手持软剑": {
-      "word": "她手持软剑",
+    "与黑衣": {
+      "word": "与黑衣",
       "category": "道具",
       "description": "",
       "occurrences": [
@@ -1169,11 +1630,27 @@
         [
           "test_manuscript\\第三章 退隐江湖.txt",
           45
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          78
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          82
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          87
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          89
         ]
       ]
     },
-    "了一座小院": {
-      "word": "了一座小院",
+    "他们在村": {
+      "word": "他们在村",
       "category": "地名",
       "description": "",
       "occurrences": [
@@ -1183,8 +1660,8 @@
         ]
       ]
     },
-    "他们在村": {
-      "word": "他们在村",
+    "了一座小院": {
+      "word": "了一座小院",
       "category": "地名",
       "description": "",
       "occurrences": [
@@ -1206,6 +1683,10 @@
         [
           "test_manuscript\\第三章 退隐江湖.txt",
           45
+        ],
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          87
         ]
       ]
     },
@@ -1301,8 +1782,8 @@
         ]
       ]
     },
-    "决定重出江": {
-      "word": "决定重出江",
+    "定重出江湖": {
+      "word": "定重出江湖",
       "category": "地名",
       "description": "",
       "occurrences": [
@@ -1312,8 +1793,8 @@
         ]
       ]
     },
-    "定重出江湖": {
-      "word": "定重出江湖",
+    "决定重出江": {
+      "word": "决定重出江",
       "category": "地名",
       "description": "",
       "occurrences": [
@@ -1364,6 +1845,338 @@
         [
           "test_manuscript\\第三章 退隐江湖.txt",
           61
+        ]
+      ]
+    },
+    "她在桃花村": {
+      "word": "她在桃花村",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          78
+        ]
+      ]
+    },
+    "地在桃花村": {
+      "word": "地在桃花村",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          82
+        ]
+      ]
+    },
+    "放下了江湖": {
+      "word": "放下了江湖",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          83
+        ]
+      ]
+    },
+    "也放下了江": {
+      "word": "也放下了江",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          83
+        ]
+      ]
+    },
+    "经成为江湖": {
+      "word": "经成为江湖",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          4
+        ]
+      ]
+    },
+    "已经成为江": {
+      "word": "已经成为江",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          4
+        ]
+      ]
+    },
+    "行走于江湖": {
+      "word": "行走于江湖",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          5
+        ]
+      ]
+    },
+    "行走于江": {
+      "word": "行走于江",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          5
+        ]
+      ]
+    },
+    "手持青冥剑": {
+      "word": "手持青冥剑",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          5
+        ]
+      ]
+    },
+    "挂着玄天珠": {
+      "word": "挂着玄天珠",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          5
+        ]
+      ]
+    },
+    "他来到了江": {
+      "word": "他来到了江",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          7
+        ]
+      ]
+    },
+    "南的姑苏城": {
+      "word": "南的姑苏城",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          7
+        ]
+      ]
+    },
+    "姑苏城": {
+      "word": "姑苏城",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          8
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          7
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          57
+        ]
+      ]
+    },
+    "子正在抚琴": {
+      "word": "子正在抚琴",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          11
+        ]
+      ]
+    },
+    "琴棋书": {
+      "word": "琴棋书",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          13
+        ]
+      ]
+    },
+    "琴棋书画": {
+      "word": "琴棋书画",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          13
+        ]
+      ]
+    },
+    "谈论江湖": {
+      "word": "谈论江湖",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          20
+        ]
+      ]
+    },
+    "谈论江": {
+      "word": "谈论江",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          20
+        ]
+      ]
+    },
+    "飞将玄天珠": {
+      "word": "飞将玄天珠",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          21
+        ]
+      ]
+    },
+    "这玄天珠": {
+      "word": "这玄天珠",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          23
+        ]
+      ]
+    },
+    "面传来一阵": {
+      "word": "面传来一阵",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          32
+        ]
+      ]
+    },
+    "见一群黑衣": {
+      "word": "见一群黑衣",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          34
+        ]
+      ]
+    },
+    "交出玄天珠": {
+      "word": "交出玄天珠",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          39
+        ]
+      ]
+    },
+    "青冥剑": {
+      "word": "青冥剑",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          42
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          10
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          43
+        ],
+        [
+          "test_manuscript\\第一章 初入江湖.txt",
+          55
+        ],
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          5
+        ]
+      ]
+    },
+    "手持幽冥刀": {
+      "word": "手持幽冥刀",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          43
+        ]
+      ]
+    },
+    "桐在姑苏城": {
+      "word": "桐在姑苏城",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          57
+        ]
+      ]
+    },
+    "他如今已经": {
+      "word": "他如今已经",
+      "category": "道具",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第二章 名震江湖.txt",
+          58
+        ]
+      ]
+    },
+    "也在桃花村": {
+      "word": "也在桃花村",
+      "category": "地名",
+      "description": "",
+      "occurrences": [
+        [
+          "test_manuscript\\第三章 退隐江湖.txt",
+          89
         ]
       ]
     }
@@ -1791,6 +2604,321 @@
         "慕容雪",
         45
       ]
+    },
+    {
+      "date_str": "公元980年",
+      "event": "公元980年正月，正值夏季。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 68,
+      "year": 980,
+      "month": null,
+      "day": null,
+      "season": "夏季",
+      "age_mention": null
+    },
+    {
+      "date_str": "公元980年",
+      "event": "李云飞今年60岁，他终于找到了幽冥教的总坛。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 69,
+      "year": 980,
+      "month": null,
+      "day": null,
+      "season": "夏季",
+      "age_mention": [
+        "李云飞",
+        60
+      ]
+    },
+    {
+      "date_str": "公元980年",
+      "event": "苏雨桐今年40岁，她也赶来相助。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 70,
+      "year": 980,
+      "month": null,
+      "day": null,
+      "season": "夏季",
+      "age_mention": [
+        "苏雨桐",
+        40
+      ]
+    },
+    {
+      "date_str": "公元985年5月",
+      "event": "公元985年5月，正值冬季。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 72,
+      "year": 985,
+      "month": 5,
+      "day": null,
+      "season": "冬季",
+      "age_mention": null
+    },
+    {
+      "date_str": "公元985年5月",
+      "event": "李云飞今年60岁，他与幽冥教教主展开了决战。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 73,
+      "year": 985,
+      "month": 5,
+      "day": null,
+      "season": "冬季",
+      "age_mention": [
+        "李云飞",
+        60
+      ]
+    },
+    {
+      "date_str": "公元985年5月",
+      "event": "慕容雪今年50岁，她也加入了战斗。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 74,
+      "year": 985,
+      "month": 5,
+      "day": null,
+      "season": "冬季",
+      "age_mention": [
+        "慕容雪",
+        50
+      ]
+    },
+    {
+      "date_str": "公元990年10月",
+      "event": "公元990年10月，正值春季。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 76,
+      "year": 990,
+      "month": 10,
+      "day": null,
+      "season": "春季",
+      "age_mention": null
+    },
+    {
+      "date_str": "公元990年10月",
+      "event": "李云飞今年65岁，他终于击败了幽冥教教主。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 77,
+      "year": 990,
+      "month": 10,
+      "day": null,
+      "season": "春季",
+      "age_mention": [
+        "李云飞",
+        65
+      ]
+    },
+    {
+      "date_str": "公元990年10月",
+      "event": "苏雨桐今年50岁，她在桃花村等待丈夫归来。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 78,
+      "year": 990,
+      "month": 10,
+      "day": null,
+      "season": "春季",
+      "age_mention": [
+        "苏雨桐",
+        50
+      ]
+    },
+    {
+      "date_str": "公元990年10月",
+      "event": "慕容雪今年55岁，她也回到了自己的门派。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 79,
+      "year": 990,
+      "month": 10,
+      "day": null,
+      "season": "春季",
+      "age_mention": [
+        "慕容雪",
+        55
+      ]
+    },
+    {
+      "date_str": "公元995年8月",
+      "event": "公元995年8月，正值夏季。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 81,
+      "year": 995,
+      "month": 8,
+      "day": null,
+      "season": "夏季",
+      "age_mention": null
+    },
+    {
+      "date_str": "公元995年8月",
+      "event": "李云飞今年70岁，他终于可以安心地在桃花村养老了。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 82,
+      "year": 995,
+      "month": 8,
+      "day": null,
+      "season": "夏季",
+      "age_mention": [
+        "李云飞",
+        70
+      ]
+    },
+    {
+      "date_str": "公元995年8月",
+      "event": "苏雨桐今年55岁，她也放下了江湖恩怨。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 83,
+      "year": 995,
+      "month": 8,
+      "day": null,
+      "season": "夏季",
+      "age_mention": [
+        "苏雨桐",
+        55
+      ]
+    },
+    {
+      "date_str": "公元995年8月",
+      "event": "慕容雪今年60岁，她时常来看望他们。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 84,
+      "year": 995,
+      "month": 8,
+      "day": null,
+      "season": "夏季",
+      "age_mention": [
+        "慕容雪",
+        60
+      ]
+    },
+    {
+      "date_str": "公元1000年",
+      "event": "公元1000年正月，正值秋季。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 86,
+      "year": 1000,
+      "month": null,
+      "day": null,
+      "season": "秋季",
+      "age_mention": null
+    },
+    {
+      "date_str": "公元1000年",
+      "event": "李云飞今年75岁，他在桃花村安详地度过了晚年。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 87,
+      "year": 1000,
+      "month": null,
+      "day": null,
+      "season": "秋季",
+      "age_mention": [
+        "李云飞",
+        75
+      ]
+    },
+    {
+      "date_str": "公元1000年",
+      "event": "苏雨桐今年60岁，她陪伴在他身边。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 88,
+      "year": 1000,
+      "month": null,
+      "day": null,
+      "season": "秋季",
+      "age_mention": [
+        "苏雨桐",
+        60
+      ]
+    },
+    {
+      "date_str": "公元1000年",
+      "event": "慕容雪今年65岁，她也在桃花村定居了。",
+      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "line": 89,
+      "year": 1000,
+      "month": null,
+      "day": null,
+      "season": "秋季",
+      "age_mention": [
+        "慕容雪",
+        65
+      ]
+    },
+    {
+      "date_str": "公元955年5月",
+      "event": "公元955年5月，正值夏季。",
+      "file": "test_manuscript\\第二章 名震江湖.txt",
+      "line": 3,
+      "year": 955,
+      "month": 5,
+      "day": null,
+      "season": "夏季",
+      "age_mention": null
+    },
+    {
+      "date_str": "公元955年5月",
+      "event": "李云飞今年28岁，已经成为江湖上数一数二的高手。",
+      "file": "test_manuscript\\第二章 名震江湖.txt",
+      "line": 4,
+      "year": 955,
+      "month": 5,
+      "day": null,
+      "season": "夏季",
+      "age_mention": [
+        "李云飞",
+        28
+      ]
+    },
+    {
+      "date_str": "公元955年5月",
+      "event": "苏雨桐今年20岁，生得貌美如花，琴棋书画样样精通。",
+      "file": "test_manuscript\\第二章 名震江湖.txt",
+      "line": 13,
+      "year": 955,
+      "month": 5,
+      "day": null,
+      "season": "夏季",
+      "age_mention": [
+        "苏雨桐",
+        20
+      ]
+    },
+    {
+      "date_str": "公元955年5月",
+      "event": "暗夜今年50岁，武功深不可测。",
+      "file": "test_manuscript\\第二章 名震江湖.txt",
+      "line": 37,
+      "year": 955,
+      "month": 5,
+      "day": null,
+      "season": "夏季",
+      "age_mention": [
+        "暗夜",
+        50
+      ]
+    },
+    {
+      "date_str": "公元955年5月",
+      "event": "苏雨桐今年22岁，她走过来，轻声道：\"师兄，都结束了。\"",
+      "file": "test_manuscript\\第二章 名震江湖.txt",
+      "line": 53,
+      "year": 955,
+      "month": 5,
+      "day": null,
+      "season": "夏季",
+      "age_mention": [
+        "苏雨桐",
+        22
+      ]
+    },
+    {
+      "date_str": "公元955年8月",
+      "event": "公元955年8月，正值秋季。",
+      "file": "test_manuscript\\第二章 名震江湖.txt",
+      "line": 56,
+      "year": 955,
+      "month": 8,
+      "day": null,
+      "season": "秋季",
+      "age_mention": null
     }
   ],
   "chapters": [
@@ -1805,494 +2933,37 @@
       "title": "退隐江湖",
       "file": "test_manuscript\\第三章 退隐江湖.txt",
       "start_line": 1,
-      "end_line": 66,
+      "end_line": 89,
+      "is_new": false
+    },
+    {
+      "title": "名震江湖",
+      "file": "test_manuscript\\第二章 名震江湖.txt",
+      "start_line": 1,
+      "end_line": 67,
       "is_new": false
     }
   ],
   "issues": [
     {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄前后不一致: 25岁 vs 38岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 4,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 的正确年龄",
-      "context": "李云飞今年38岁，已经厌倦了江湖纷争。",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄前后不一致: 30岁 vs 28岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 19,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 的正确年龄",
-      "context": "苏雨桐今年28岁，她轻声道：\"是啊，就像我们的生活一样。\"",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄前后不一致: 25岁 vs 40岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
+      "type": "称谓变化",
+      "message": "发现可能的称谓变体: '师妹' vs '小妹'",
+      "file": "test_manuscript\\第二章 名震江湖.txt",
       "line": 24,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 的正确年龄",
-      "context": "李云飞今年40岁，他在桃花村已经生活了5年。",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄前后不一致: 25岁 vs 45岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 35,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 的正确年龄",
-      "context": "李云飞今年45岁，他已经完全适应了隐居的生活。",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄前后不一致: 30岁 vs 38岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 41,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 的正确年龄",
-      "context": "\"师兄，外面冷，进屋吧。\"苏雨桐今年38岁，她为李云飞披上了一件外衣。",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄前后不一致: 25岁 vs 50岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 45,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 的正确年龄",
-      "context": "李云飞今年50岁，他在桃花村已经生活了15年。",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄前后不一致: 30岁 vs 40岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 46,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 的正确年龄",
-      "context": "苏雨桐今年40岁，她的私塾已经有了二十多名学生。",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李小飞' 年龄前后不一致: 8岁 vs 13岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 47,
-      "severity": "error",
-      "suggestion": "请核对 '李小飞' 的正确年龄",
-      "context": "李小飞今年13岁，他对武功表现出了浓厚的兴趣。",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄前后不一致: 25岁 vs 55岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 58,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 的正确年龄",
-      "context": "这一年，李云飞55岁，他已经不再年轻，但心中的热血从未冷却。",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄前后不一致: 25岁 vs 50岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 61,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 的正确年龄",
-      "context": "李云飞今年50岁，他在江湖上已经历练了一年半。",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄前后不一致: 30岁 vs 35岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 62,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 的正确年龄",
-      "context": "苏雨桐今年35岁，她很担心丈夫的安危。",
-      "is_new": false
-    },
-    {
-      "type": "季节矛盾",
-      "message": "季节顺序矛盾: 公元960年1月(冬季) vs 公元960年2月(春季)",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 16,
       "severity": "warning",
-      "suggestion": "请核对季节描述顺序是否正确",
-      "context": "公元960年1月，正值冬季。... vs 公元960年2月，正值春季。...",
-      "is_new": false
-    },
-    {
-      "type": "季节矛盾",
-      "message": "季节顺序矛盾: 公元960年1月(冬季) vs 公元960年2月(春季)",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 19,
-      "severity": "warning",
-      "suggestion": "请核对季节描述顺序是否正确",
-      "context": "公元960年1月，正值冬季。... vs 苏雨桐今年28岁，她轻声道：\"是啊，就像我们的生活一样。\"...",
-      "is_new": false
-    },
-    {
-      "type": "时间顺序矛盾",
-      "message": "时间倒退: 前文为 965年5月，此处又回到 962年",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 32,
-      "severity": "error",
-      "suggestion": "请确认此处是否为倒叙。如果是倒叙，建议添加 '回忆'、'多年前' 等倒叙标记；如果不是倒叙，请修正时间顺序。",
-      "context": "前文: 苏雨桐今年30岁，她也很喜欢这里的生活。... vs 此处: 李小飞是他们在962年生下的儿子。...",
-      "is_new": false
-    },
-    {
-      "type": "时间顺序矛盾",
-      "message": "时间倒退: 前文为 976年8月，此处又回到 970年",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 64,
-      "severity": "error",
-      "suggestion": "请确认此处是否为倒叙。如果是倒叙，建议添加 '回忆'、'多年前' 等倒叙标记；如果不是倒叙，请修正时间顺序。",
-      "context": "前文: 苏雨桐今年35岁，她很担心丈夫的安危。... vs 此处: 公元970年，两人在一家小酒馆叙旧。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 950年25岁，952年应为27岁，实际25岁",
-      "file": "test_manuscript\\第一章 初入江湖.txt",
-      "line": 60,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度2年年龄应增长2岁",
-      "context": "李云飞今年25岁，身着一袭青衫，背负长剑，站在山门前久久伫立... vs 两年后，李云飞25岁，再次来到落霞山脉。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 950年25岁，960年应为35岁，实际38岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 4,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度10年年龄应增长10岁",
-      "context": "李云飞今年25岁，身着一袭青衫，背负长剑，站在山门前久久伫立... vs 李云飞今年38岁，已经厌倦了江湖纷争。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 950年25岁，976年应为51岁，实际50岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 61,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度26年年龄应增长26岁",
-      "context": "李云飞今年25岁，身着一袭青衫，背负长剑，站在山门前久久伫立... vs 李云飞今年50岁，他在江湖上已经历练了一年半。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 952年25岁，960年应为33岁，实际38岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 4,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度8年年龄应增长8岁",
-      "context": "两年后，李云飞25岁，再次来到落霞山脉。... vs 李云飞今年38岁，已经厌倦了江湖纷争。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 952年25岁，965年应为38岁，实际40岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 24,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度13年年龄应增长13岁",
-      "context": "两年后，李云飞25岁，再次来到落霞山脉。... vs 李云飞今年40岁，他在桃花村已经生活了5年。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 952年25岁，970年应为43岁，实际45岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 35,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度18年年龄应增长18岁",
-      "context": "两年后，李云飞25岁，再次来到落霞山脉。... vs 李云飞今年45岁，他已经完全适应了隐居的生活。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 952年25岁，975年应为48岁，实际50岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 45,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度23年年龄应增长23岁",
-      "context": "两年后，李云飞25岁，再次来到落霞山脉。... vs 李云飞今年50岁，他在桃花村已经生活了15年。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 952年25岁，976年应为49岁，实际50岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 61,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度24年年龄应增长24岁",
-      "context": "两年后，李云飞25岁，再次来到落霞山脉。... vs 李云飞今年50岁，他在江湖上已经历练了一年半。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 960年38岁，965年应为43岁，实际40岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 24,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度5年年龄应增长5岁",
-      "context": "李云飞今年38岁，已经厌倦了江湖纷争。... vs 李云飞今年40岁，他在桃花村已经生活了5年。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 960年38岁，970年应为48岁，实际45岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 35,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度10年年龄应增长10岁",
-      "context": "李云飞今年38岁，已经厌倦了江湖纷争。... vs 李云飞今年45岁，他已经完全适应了隐居的生活。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 960年38岁，975年应为53岁，实际50岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 45,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度15年年龄应增长15岁",
-      "context": "李云飞今年38岁，已经厌倦了江湖纷争。... vs 李云飞今年50岁，他在桃花村已经生活了15年。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 960年38岁，976年应为54岁，实际50岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 61,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度16年年龄应增长16岁",
-      "context": "李云飞今年38岁，已经厌倦了江湖纷争。... vs 李云飞今年50岁，他在江湖上已经历练了一年半。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 965年40岁，976年应为51岁，实际50岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 61,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度11年年龄应增长11岁",
-      "context": "李云飞今年40岁，他在桃花村已经生活了5年。... vs 李云飞今年50岁，他在江湖上已经历练了一年半。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 970年45岁，976年应为51岁，实际50岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 61,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度6年年龄应增长6岁",
-      "context": "李云飞今年45岁，他已经完全适应了隐居的生活。... vs 李云飞今年50岁，他在江湖上已经历练了一年半。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 975年50岁，975年应为50岁，实际55岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 58,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度0年年龄应增长0岁",
-      "context": "李云飞今年50岁，他在桃花村已经生活了15年。... vs 这一年，李云飞55岁，他已经不再年轻，但心中的热血从未冷却。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '李云飞' 年龄矛盾: 975年50岁，976年应为51岁，实际50岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 61,
-      "severity": "error",
-      "suggestion": "请核对 '李云飞' 在不同时间点的年龄是否正确，时间跨度1年年龄应增长1岁",
-      "context": "李云飞今年50岁，他在桃花村已经生活了15年。... vs 李云飞今年50岁，他在江湖上已经历练了一年半。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '慕容雪' 年龄矛盾: 950年24岁，970年应为44岁，实际45岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 65,
-      "severity": "error",
-      "suggestion": "请核对 '慕容雪' 在不同时间点的年龄是否正确，时间跨度20年年龄应增长20岁",
-      "context": "慕容雪今年24岁，她笑道：\"道长说笑了，我们只是去游山玩水。... vs 慕容雪今年45岁，她告诉李云飞一个惊人的消息。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄矛盾: 960年30岁，960年应为30岁，实际28岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 19,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 在不同时间点的年龄是否正确，时间跨度0年年龄应增长0岁",
-      "context": "\"师兄，这里真漂亮。\"苏雨桐今年30岁，她说道。... vs 苏雨桐今年28岁，她轻声道：\"是啊，就像我们的生活一样。\"...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄矛盾: 960年30岁，965年应为35岁，实际30岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 25,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 在不同时间点的年龄是否正确，时间跨度5年年龄应增长5岁",
-      "context": "\"师兄，这里真漂亮。\"苏雨桐今年30岁，她说道。... vs 苏雨桐今年30岁，她也很喜欢这里的生活。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄矛盾: 960年30岁，970年应为40岁，实际30岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 36,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 在不同时间点的年龄是否正确，时间跨度10年年龄应增长10岁",
-      "context": "\"师兄，这里真漂亮。\"苏雨桐今年30岁，她说道。... vs 苏雨桐今年30岁，她在村中开办了一间私塾，教孩子们读书识字。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄矛盾: 960年30岁，975年应为45岁，实际40岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 46,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 在不同时间点的年龄是否正确，时间跨度15年年龄应增长15岁",
-      "context": "\"师兄，这里真漂亮。\"苏雨桐今年30岁，她说道。... vs 苏雨桐今年40岁，她的私塾已经有了二十多名学生。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄矛盾: 960年30岁，976年应为46岁，实际35岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 62,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 在不同时间点的年龄是否正确，时间跨度16年年龄应增长16岁",
-      "context": "\"师兄，这里真漂亮。\"苏雨桐今年30岁，她说道。... vs 苏雨桐今年35岁，她很担心丈夫的安危。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄矛盾: 965年30岁，970年应为35岁，实际30岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 36,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 在不同时间点的年龄是否正确，时间跨度5年年龄应增长5岁",
-      "context": "苏雨桐今年30岁，她也很喜欢这里的生活。... vs 苏雨桐今年30岁，她在村中开办了一间私塾，教孩子们读书识字。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄矛盾: 965年30岁，976年应为41岁，实际35岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 62,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 在不同时间点的年龄是否正确，时间跨度11年年龄应增长11岁",
-      "context": "苏雨桐今年30岁，她也很喜欢这里的生活。... vs 苏雨桐今年35岁，她很担心丈夫的安危。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄矛盾: 970年30岁，970年应为30岁，实际38岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 41,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 在不同时间点的年龄是否正确，时间跨度0年年龄应增长0岁",
-      "context": "苏雨桐今年30岁，她在村中开办了一间私塾，教孩子们读书识字。... vs \"师兄，外面冷，进屋吧。\"苏雨桐今年38岁，她为李云飞披上了...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄矛盾: 970年30岁，975年应为35岁，实际40岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 46,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 在不同时间点的年龄是否正确，时间跨度5年年龄应增长5岁",
-      "context": "苏雨桐今年30岁，她在村中开办了一间私塾，教孩子们读书识字。... vs 苏雨桐今年40岁，她的私塾已经有了二十多名学生。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄矛盾: 970年30岁，976年应为36岁，实际35岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 62,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 在不同时间点的年龄是否正确，时间跨度6年年龄应增长6岁",
-      "context": "苏雨桐今年30岁，她在村中开办了一间私塾，教孩子们读书识字。... vs 苏雨桐今年35岁，她很担心丈夫的安危。...",
-      "is_new": false
-    },
-    {
-      "type": "年龄矛盾",
-      "message": "角色 '苏雨桐' 年龄矛盾: 975年40岁，976年应为41岁，实际35岁",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 62,
-      "severity": "error",
-      "suggestion": "请核对 '苏雨桐' 在不同时间点的年龄是否正确，时间跨度1年年龄应增长1岁",
-      "context": "苏雨桐今年40岁，她的私塾已经有了二十多名学生。... vs 苏雨桐今年35岁，她很担心丈夫的安危。...",
-      "is_new": false
-    },
-    {
-      "type": "季节矛盾",
-      "message": "公元950年6月 的月份 6月 与季节 冬季 不符，应为 夏季",
-      "file": "test_manuscript\\第一章 初入江湖.txt",
-      "line": 40,
-      "severity": "error",
-      "suggestion": "请核对季节描述是否正确，6月属于夏季",
-      "context": "公元950年6月，正值冬季，大雪纷飞。",
-      "is_new": false
-    },
-    {
-      "type": "季节矛盾",
-      "message": "公元960年2月 的月份 2月 与季节 春季 不符，应为 冬季",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 16,
-      "severity": "error",
-      "suggestion": "请核对季节描述是否正确，2月属于冬季",
-      "context": "公元960年2月，正值春季。",
-      "is_new": false
-    },
-    {
-      "type": "季节矛盾",
-      "message": "公元965年5月 的月份 5月 与季节 冬季 不符，应为 春季",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 23,
-      "severity": "error",
-      "suggestion": "请核对季节描述是否正确，5月属于春季",
-      "context": "公元965年5月，正值冬季。",
-      "is_new": false
-    },
-    {
-      "type": "季节矛盾",
-      "message": "公元970年10月 的月份 10月 与季节 冬季 不符，应为 秋季",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 34,
-      "severity": "error",
-      "suggestion": "请核对季节描述是否正确，10月属于秋季",
-      "context": "公元970年10月，正值冬季。",
-      "is_new": false
-    },
-    {
-      "type": "季节矛盾",
-      "message": "公元976年8月 的月份 8月 与季节 冬季 不符，应为 夏季",
-      "file": "test_manuscript\\第三章 退隐江湖.txt",
-      "line": 60,
-      "severity": "error",
-      "suggestion": "请核对季节描述是否正确，8月属于夏季",
-      "context": "公元976年8月，正值冬季。",
+      "suggestion": "确认 '小妹' 是否是 '师妹' 的别名，如果是请使用 role --add-alias 添加",
+      "context": "苏雨桐道：\"师兄放心，小妹定不负所托。\"",
       "is_new": false
     }
   ],
   "scanned_files": {
     "test_manuscript\\第一章 初入江湖.txt": 65,
-    "test_manuscript\\第三章 退隐江湖.txt": 66
+    "test_manuscript\\第三章 退隐江湖.txt": 89,
+    "test_manuscript\\第二章 名震江湖.txt": 67
+  },
+  "baseline_scanned_files": {
+    "test_manuscript\\第一章 初入江湖.txt": 65,
+    "test_manuscript\\第三章 退隐江湖.txt": 84,
+    "test_manuscript\\第二章 名震江湖.txt": 67
   }
 }

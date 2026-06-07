@@ -155,13 +155,23 @@ def dict_to_issue(d: dict) -> Issue:
     )
 
 
-def save_scan_result(result: ScanResult, scanned_files: List[str] = None):
+def save_scan_result(result: ScanResult, scanned_files: List[str] = None, baseline_scanned_files: dict = None):
     data = load_data()
 
     if scanned_files is None:
         scanned_files = []
 
     scanned_file_set = set(scanned_files)
+
+    all_chapters = [dict_to_chapter(c) for c in data.get("chapters", [])]
+    for ch in result.chapters:
+        all_chapters.append(ch)
+
+    def get_chapter_for_appearance(file_path, line_num):
+        for ch in all_chapters:
+            if ch.file == file_path and ch.start_line <= line_num <= (ch.end_line or 999999):
+                return ch.title
+        return None
 
     chars_dict = {}
     for name, char in data["characters"].items():
@@ -170,16 +180,22 @@ def save_scan_result(result: ScanResult, scanned_files: List[str] = None):
         if name in data["characters"]:
             existing = dict_to_character(data["characters"][name])
             existing.aliases = list(set(existing.aliases + char.aliases))
-            existing.chapters = [c for c in existing.chapters]
-            for ch in char.chapters:
-                if ch not in existing.chapters:
-                    existing.chapters.append(ch)
             existing.appearances = [a for a in existing.appearances if a[0] not in scanned_file_set]
             for a in char.appearances:
                 if a not in existing.appearances:
                     existing.appearances.append(a)
-            if char.first_appearance and (not existing.first_appearance or char.first_appearance[1] < existing.first_appearance[1]):
-                existing.first_appearance = char.first_appearance
+            if existing.appearances:
+                all_appearances = sorted(existing.appearances, key=lambda x: x[1])
+                existing.first_appearance = all_appearances[0]
+                chapters_set = set()
+                for f, l in existing.appearances:
+                    ch_title = get_chapter_for_appearance(f, l)
+                    if ch_title:
+                        chapters_set.add(ch_title)
+                existing.chapters = list(chapters_set)
+            else:
+                existing.first_appearance = None
+                existing.chapters = []
             if char.age is not None:
                 existing.age = char.age
             for rel, target in char.relationships.items():

@@ -4,6 +4,26 @@ from ..utils import find_similar_words
 
 def run(args):
     data = load_data()
+    scanned_files = data.get("scanned_files", {})
+    baseline_scanned_files = data.get("baseline_scanned_files", {})
+    new_only = getattr(args, 'new_only', False)
+
+    def filter_new_occurrences(term_list):
+        if not new_only:
+            return term_list
+        if not baseline_scanned_files or baseline_scanned_files == scanned_files:
+            return []
+        filtered_terms = []
+        for term in term_list:
+            new_occurrences = [
+                (f, l) for f, l in term.occurrences
+                if l > baseline_scanned_files.get(f, 0)
+            ]
+            if new_occurrences:
+                new_term = dict_to_term(term_to_dict(term))
+                new_term.occurrences = new_occurrences
+                filtered_terms.append(new_term)
+        return filtered_terms
 
     if args.add:
         word, category, description = args.add
@@ -32,12 +52,19 @@ def run(args):
 
     if args.check_typos:
         terms = [dict_to_term(t) for t in data["terms"].values()]
+        
+        terms = filter_new_occurrences(terms)
+        
         if not terms:
-            print("暂无专有名词数据，请先执行 scan 命令扫描稿件")
+            if new_only:
+                print("新增内容中未发现专有名词。")
+            else:
+                print("暂无专有名词数据，请先执行 scan 命令扫描稿件")
             return
 
         word_list = [t.word for t in terms]
-        print("检查疑似错别字...\n")
+        label = "（新增内容）" if new_only else ""
+        print(f"检查疑似错别字{label}...\n")
         found = False
 
         for term in terms:
@@ -54,7 +81,10 @@ def run(args):
                 print()
 
         if not found:
-            print("未发现疑似错别字。")
+            if new_only:
+                print("新增内容中未发现疑似错别字。")
+            else:
+                print("未发现疑似错别字。")
 
         all_words = word_list
         for term in terms:
@@ -69,8 +99,14 @@ def run(args):
         return
 
     terms = [dict_to_term(t) for t in data["terms"].values()]
+    
+    terms = filter_new_occurrences(terms)
+    
     if not terms:
-        print("暂无专有名词数据，请先执行 scan 命令扫描稿件")
+        if new_only:
+            print("新增内容中未发现专有名词。")
+        else:
+            print("暂无专有名词数据，请先执行 scan 命令扫描稿件")
         return
 
     if args.category:
@@ -85,7 +121,8 @@ def run(args):
             categories[t.category] = []
         categories[t.category].append(t)
 
-    print(f"共 {len(terms)} 个专有名词，分 {len(categories)} 类:\n")
+    label = "（新增内容）" if new_only else ""
+    print(f"共 {len(terms)} 个专有名词{label}，分 {len(categories)} 类:\n")
     for category, items in sorted(categories.items()):
         print(f"【{category}】({len(items)}个)")
         for t in sorted(items, key=lambda x: x.word):

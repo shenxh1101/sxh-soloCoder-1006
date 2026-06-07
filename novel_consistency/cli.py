@@ -44,10 +44,12 @@ def main():
     term_parser.add_argument("--remove", metavar="WORD", help="删除专有名词")
     term_parser.add_argument("--category", help="按分类筛选")
     term_parser.add_argument("--check-typos", action="store_true", help="检查疑似错别字")
+    term_parser.add_argument("--new-only", action="store_true", help="只检查新增内容")
 
     time_parser = subparsers.add_parser("time", help="时间线管理")
     time_parser.add_argument("--list", action="store_true", help="列出时间线")
     time_parser.add_argument("--check-contradictions", action="store_true", help="检查时间矛盾")
+    time_parser.add_argument("--new-only", action="store_true", help="只检查新增内容")
 
     report_parser = subparsers.add_parser("report", help="生成报告")
     report_parser.add_argument("--output", "-o", help="报告输出文件")

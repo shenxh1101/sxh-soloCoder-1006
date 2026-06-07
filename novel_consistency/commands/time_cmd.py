@@ -202,13 +202,24 @@ def run(args):
     events = [dict_to_time_event(e) for e in data["time_events"]]
     characters = [dict_to_character(c) for c in data["characters"].values()]
     scanned_files = data.get("scanned_files", {})
+    baseline_scanned_files = data.get("baseline_scanned_files", {})
 
     if not events:
         print("暂无时间事件数据，请先执行 scan 命令扫描稿件")
         return
 
+    if getattr(args, 'new_only', False):
+        if not baseline_scanned_files or baseline_scanned_files == scanned_files:
+            events = []
+        else:
+            events = [e for e in events if e.line > baseline_scanned_files.get(e.file, 0)]
+
     if args.check_contradictions:
-        issues = detect_contradictions(events, characters, scanned_files)
+        issues = detect_contradictions(events, characters, baseline_scanned_files)
+        
+        if getattr(args, 'new_only', False):
+            issues = [i for i in issues if i.is_new]
+        
         data["issues"] = [i for i in data["issues"] if i.get("type") not in ["年龄矛盾", "季节矛盾", "时间顺序矛盾"]]
         data["issues"].extend([i.__dict__ for i in issues])
         save_data(data)
@@ -223,7 +234,10 @@ def run(args):
                     print(f"   建议: {issue.suggestion}")
                 print()
         else:
-            print("未发现时间线矛盾。")
+            if getattr(args, 'new_only', False):
+                print("新增内容中未发现时间线矛盾。")
+            else:
+                print("未发现时间线矛盾。")
         return
 
     sorted_events = sorted(
@@ -236,7 +250,8 @@ def run(args):
         ),
     )
 
-    print(f"时间线（共 {len(sorted_events)} 个事件）:\n")
+    label = "（新增内容）" if getattr(args, 'new_only', False) else ""
+    print(f"时间线{label}（共 {len(sorted_events)} 个事件）:\n")
 
     current_year = None
     for event in sorted_events:
