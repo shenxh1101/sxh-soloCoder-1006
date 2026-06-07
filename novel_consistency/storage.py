@@ -1,0 +1,242 @@
+import json
+import os
+from pathlib import Path
+from typing import Dict, List, Optional
+from .models import Character, Term, TimeEvent, Chapter, ScanResult, Issue, Severity
+
+
+STORAGE_DIR = ".novelcheck"
+DATA_FILE = "data.json"
+
+
+def get_storage_path() -> Path:
+    cwd = Path.cwd()
+    storage_path = cwd / STORAGE_DIR
+    storage_path.mkdir(exist_ok=True)
+    return storage_path
+
+
+def load_data() -> dict:
+    storage_path = get_storage_path()
+    data_file = storage_path / DATA_FILE
+    if data_file.exists():
+        with open(data_file, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {
+        "characters": {},
+        "terms": {},
+        "time_events": [],
+        "chapters": [],
+        "issues": [],
+        "scanned_files": {},
+    }
+
+
+def save_data(data: dict):
+    storage_path = get_storage_path()
+    data_file = storage_path / DATA_FILE
+    with open(data_file, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def character_to_dict(c: Character) -> dict:
+    return {
+        "name": c.name,
+        "aliases": c.aliases,
+        "relationships": c.relationships,
+        "first_appearance": c.first_appearance,
+        "chapters": c.chapters,
+        "appearances": c.appearances,
+        "age": c.age,
+    }
+
+
+def dict_to_character(d: dict) -> Character:
+    return Character(
+        name=d["name"],
+        aliases=d.get("aliases", []),
+        relationships=d.get("relationships", {}),
+        first_appearance=tuple(d["first_appearance"]) if d.get("first_appearance") else None,
+        chapters=d.get("chapters", []),
+        appearances=[tuple(a) for a in d.get("appearances", [])],
+        age=d.get("age"),
+    )
+
+
+def term_to_dict(t: Term) -> dict:
+    return {
+        "word": t.word,
+        "category": t.category,
+        "description": t.description,
+        "occurrences": t.occurrences,
+    }
+
+
+def dict_to_term(d: dict) -> Term:
+    return Term(
+        word=d["word"],
+        category=d["category"],
+        description=d.get("description", ""),
+        occurrences=[tuple(o) for o in d.get("occurrences", [])],
+    )
+
+
+def time_event_to_dict(e: TimeEvent) -> dict:
+    return {
+        "date_str": e.date_str,
+        "event": e.event,
+        "file": e.file,
+        "line": e.line,
+        "year": e.year,
+        "month": e.month,
+        "day": e.day,
+        "season": e.season,
+        "age_mention": e.age_mention,
+    }
+
+
+def dict_to_time_event(d: dict) -> TimeEvent:
+    return TimeEvent(
+        date_str=d["date_str"],
+        event=d["event"],
+        file=d["file"],
+        line=d["line"],
+        year=d.get("year"),
+        month=d.get("month"),
+        day=d.get("day"),
+        season=d.get("season"),
+        age_mention=tuple(d["age_mention"]) if d.get("age_mention") else None,
+    )
+
+
+def chapter_to_dict(c: Chapter) -> dict:
+    return {
+        "title": c.title,
+        "file": c.file,
+        "start_line": c.start_line,
+        "end_line": c.end_line,
+        "is_new": c.is_new,
+    }
+
+
+def dict_to_chapter(d: dict) -> Chapter:
+    return Chapter(
+        title=d["title"],
+        file=d["file"],
+        start_line=d["start_line"],
+        end_line=d.get("end_line"),
+        is_new=d.get("is_new", False),
+    )
+
+
+def issue_to_dict(i: Issue) -> dict:
+    return {
+        "type": i.type,
+        "message": i.message,
+        "file": i.file,
+        "line": i.line,
+        "severity": i.severity.value,
+        "suggestion": i.suggestion,
+        "context": i.context,
+    }
+
+
+def dict_to_issue(d: dict) -> Issue:
+    return Issue(
+        type=d["type"],
+        message=d["message"],
+        file=d["file"],
+        line=d["line"],
+        severity=Severity(d["severity"]),
+        suggestion=d.get("suggestion", ""),
+        context=d.get("context", ""),
+    )
+
+
+def save_scan_result(result: ScanResult):
+    data = load_data()
+
+    chars_dict = {}
+    for name, char in result.characters.items():
+        if name in data["characters"]:
+            existing = dict_to_character(data["characters"][name])
+            existing.aliases = list(set(existing.aliases + char.aliases))
+            existing.chapters = list(set(existing.chapters + char.chapters))
+            existing.appearances = list(set(existing.appearances + char.appearances))
+            if char.first_appearance and (not existing.first_appearance or char.first_appearance[1] < existing.first_appearance[1]):
+                existing.first_appearance = char.first_appearance
+            if char.age is not None:
+                existing.age = char.age
+            for rel, target in char.relationships.items():
+                existing.relationships[rel] = target
+            chars_dict[name] = character_to_dict(existing)
+        else:
+            chars_dict[name] = character_to_dict(char)
+    data["characters"] = chars_dict
+
+    terms_dict = {}
+    for word, term_item in result.terms.items():
+        if word in data["terms"]:
+            existing = dict_to_term(data["terms"][word])
+            existing.occurrences = list(set(existing.occurrences + term_item.occurrences))
+            if term_item.description:
+                existing.description = term_item.description
+            terms_dict[word] = term_to_dict(existing)
+        else:
+            terms_dict[word] = term_to_dict(term_item)
+    data["terms"] = terms_dict
+
+    existing_events = [dict_to_time_event(e) for e in data["time_events"]]
+    all_events = existing_events + result.time_events
+    data["time_events"] = [time_event_to_dict(e) for e in all_events]
+
+    existing_chapters = [dict_to_chapter(c) for c in data["chapters"]]
+    existing_titles = {(c.file, c.title) for c in existing_chapters}
+    for ch in result.chapters:
+        key = (ch.file, ch.title)
+        if key not in existing_titles:
+            existing_chapters.append(ch)
+    data["chapters"] = [chapter_to_dict(c) for c in existing_chapters]
+
+    data["issues"] = [issue_to_dict(i) for i in result.issues]
+
+    save_data(data)
+
+
+def get_scan_result() -> ScanResult:
+    data = load_data()
+    result = ScanResult()
+
+    for name, char_dict in data["characters"].items():
+        result.characters[name] = dict_to_character(char_dict)
+
+    for word, term_dict in data["terms"].items():
+        result.terms[word] = dict_to_term(term_dict)
+
+    result.time_events = [dict_to_time_event(e) for e in data["time_events"]]
+    result.chapters = [dict_to_chapter(c) for c in data["chapters"]]
+    result.issues = [dict_to_issue(i) for i in data["issues"]]
+
+    return result
+
+
+def mark_new_chapters(new_chapter_titles: List[str]):
+    data = load_data()
+    chapters = [dict_to_chapter(c) for c in data["chapters"]]
+    for ch in chapters:
+        ch.is_new = ch.title in new_chapter_titles
+    data["chapters"] = [chapter_to_dict(c) for c in chapters]
+    save_data(data)
+
+
+def get_scanned_files() -> Dict[str, int]:
+    data = load_data()
+    return data.get("scanned_files", {})
+
+
+def set_scanned_file(file_path: str, line_count: int):
+    data = load_data()
+    if "scanned_files" not in data:
+        data["scanned_files"] = {}
+    data["scanned_files"][file_path] = line_count
+    save_data(data)
