@@ -2,7 +2,17 @@ from ..storage import load_data, save_data, dict_to_time_event, time_event_to_di
 from ..models import Issue, Severity
 
 
-def detect_contradictions(events, characters):
+FLASHBACK_MARKERS = ["回忆", "倒叙", "多年前", "很久以前", "记得", "想起", "当年", "那时候", "从前", "过去", "以前", "忆", "回想", "记忆中"]
+
+
+def is_flashback(text: str) -> bool:
+    return any(marker in text for marker in FLASHBACK_MARKERS)
+
+
+def detect_contradictions(events, characters, scanned_files: dict = None):
+    if scanned_files is None:
+        scanned_files = {}
+
     issues = []
 
     date_events = [e for e in events if e.year is not None]
@@ -21,6 +31,7 @@ def detect_contradictions(events, characters):
                     severity=Severity.ERROR,
                     suggestion=f"请核对两个事件的时间顺序，{e1.date_str} 应该在 {e2.date_str} 之前",
                     context=f"{e1.event[:30]}... vs {e2.event[:30]}...",
+                    is_new=e2.line > scanned_files.get(e2.file, 0),
                 ))
                 continue
 
@@ -34,6 +45,7 @@ def detect_contradictions(events, characters):
                         severity=Severity.ERROR,
                         suggestion=f"请核对两个事件的时间顺序",
                         context=f"{e1.event[:30]}... vs {e2.event[:30]}...",
+                        is_new=e2.line > scanned_files.get(e2.file, 0),
                     ))
                     continue
 
@@ -48,7 +60,49 @@ def detect_contradictions(events, characters):
                             severity=Severity.WARNING,
                             suggestion=f"请核对季节描述顺序是否正确",
                             context=f"{e1.event[:30]}... vs {e2.event[:30]}...",
+                            is_new=e2.line > scanned_files.get(e2.file, 0),
                         ))
+
+    order_events = sorted(events, key=lambda e: (e.file, e.line))
+    last_event = None
+    for event in order_events:
+        if event.year is None or last_event is None or last_event.year is None:
+            if event.year is not None:
+                last_event = event
+            continue
+
+        if is_flashback(event.event):
+            last_event = event
+            continue
+
+        curr_date = (event.year, event.month or 0, event.day or 0)
+        last_date = (last_event.year, last_event.month or 0, last_event.day or 0)
+
+        if curr_date < last_date:
+            date_str_curr = f"{event.year}年"
+            if event.month:
+                date_str_curr += f"{event.month}月"
+            if event.day:
+                date_str_curr += f"{event.day}日"
+
+            date_str_last = f"{last_event.year}年"
+            if last_event.month:
+                date_str_last += f"{last_event.month}月"
+            if last_event.day:
+                date_str_last += f"{last_event.day}日"
+
+            issues.append(Issue(
+                type="时间顺序矛盾",
+                message=f"时间倒退: 前文为 {date_str_last}，此处又回到 {date_str_curr}",
+                file=event.file,
+                line=event.line,
+                severity=Severity.ERROR,
+                suggestion="请确认此处是否为倒叙。如果是倒叙，建议添加 '回忆'、'多年前' 等倒叙标记；如果不是倒叙，请修正时间顺序。",
+                context=f"前文: {last_event.event[:30]}... vs 此处: {event.event[:30]}...",
+                is_new=event.line > scanned_files.get(event.file, 0),
+            ))
+
+        last_event = event
 
     char_ages = {}
     for event in events:
@@ -81,6 +135,7 @@ def detect_contradictions(events, characters):
                             severity=Severity.ERROR,
                             suggestion=f"请核对 '{name}' 在不同时间点的年龄是否正确，时间跨度{year_diff}年年龄应增长{year_diff}岁",
                             context=f"{e1.event[:30]}... vs {e2.event[:30]}...",
+                            is_new=e2.line > scanned_files.get(e2.file, 0),
                         ))
                 elif e1.year == e2.year or (e1.year is None and e2.year is None):
                     key = (name, e1.year, e2.year, age1, age2)
@@ -96,6 +151,7 @@ def detect_contradictions(events, characters):
                             severity=Severity.ERROR,
                             suggestion=f"请核对 '{name}' 的年龄，同一时间年龄应该一致",
                             context=f"{e1.event[:30]}... vs {e2.event[:30]}...",
+                            is_new=e2.line > scanned_files.get(e2.file, 0),
                         ))
 
     seen_season = set()
@@ -115,6 +171,7 @@ def detect_contradictions(events, characters):
                     severity=Severity.ERROR,
                     suggestion=f"请核对季节描述是否正确，{event.month}月属于{expected_season}",
                     context=event.event[:50],
+                    is_new=event.line > scanned_files.get(event.file, 0),
                 ))
 
     seen_issues = set()
@@ -144,13 +201,14 @@ def run(args):
     data = load_data()
     events = [dict_to_time_event(e) for e in data["time_events"]]
     characters = [dict_to_character(c) for c in data["characters"].values()]
+    scanned_files = data.get("scanned_files", {})
 
     if not events:
         print("暂无时间事件数据，请先执行 scan 命令扫描稿件")
         return
 
     if args.check_contradictions:
-        issues = detect_contradictions(events, characters)
+        issues = detect_contradictions(events, characters, scanned_files)
         data["issues"] = [i for i in data["issues"] if i.get("type") not in ["年龄矛盾", "季节矛盾", "时间顺序矛盾"]]
         data["issues"].extend([i.__dict__ for i in issues])
         save_data(data)

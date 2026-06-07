@@ -1,12 +1,13 @@
 import json
 import os
-from ..storage import load_data, get_scan_result, dict_to_issue, dict_to_chapter, save_data
+from ..storage import load_data, get_scan_result, dict_to_issue, dict_to_chapter, save_data, issue_to_dict
 from ..models import Severity
 
 
 def run(args):
     result = get_scan_result()
     data = load_data()
+
     all_issues = [dict_to_issue(i) for i in data.get("issues", [])]
 
     if not all_issues:
@@ -16,22 +17,11 @@ def run(args):
     filtered_issues = all_issues
 
     if args.new_only:
+        filtered_issues = [i for i in all_issues if i.is_new]
         new_chapters = [dict_to_chapter(c) for c in data.get("chapters", []) if c.get("is_new")]
-        new_chapter_titles = {c.title for c in new_chapters}
-        new_chapter_files = {(c.file, c.start_line, c.end_line) for c in new_chapters}
-
-        filtered_issues = []
-        for issue in all_issues:
-            is_in_new = False
-            for file, start, end in new_chapter_files:
-                if issue.file == file and start <= issue.line <= (end or 999999):
-                    is_in_new = True
-                    break
-            if is_in_new:
-                filtered_issues.append(issue)
 
         if not filtered_issues:
-            print("新增章节中未发现问题。")
+            print("新增内容中未发现问题。")
             return
 
     if args.severity != "all":
@@ -76,10 +66,17 @@ def run(args):
     report_content.append("")
 
     if args.new_only:
-        new_chapters = [dict_to_chapter(c) for c in data.get("chapters", []) if c.get("is_new")]
-        report_content.append("  检查范围: 新增章节")
-        for ch in new_chapters:
-            report_content.append(f"    - {ch.title} ({ch.file}:{ch.start_line}-{ch.end_line})")
+        scanned_files = data.get("scanned_files", {})
+        new_line_info = {}
+        for issue in filtered_issues:
+            fp = issue.file
+            if fp not in new_line_info:
+                prev = scanned_files.get(fp, 0)
+                lines_in_file = [i.line for i in filtered_issues if i.file == fp]
+                new_line_info[fp] = (min(lines_in_file), max(lines_in_file))
+        report_content.append("  检查范围: 新增内容")
+        for fp, (start, end) in sorted(new_line_info.items()):
+            report_content.append(f"    - {fp}:{start}-{end}")
         report_content.append("")
 
     report_content.append("=" * 60)

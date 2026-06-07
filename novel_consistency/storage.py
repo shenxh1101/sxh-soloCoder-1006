@@ -138,6 +138,7 @@ def issue_to_dict(i: Issue) -> dict:
         "severity": i.severity.value,
         "suggestion": i.suggestion,
         "context": i.context,
+        "is_new": i.is_new,
     }
 
 
@@ -150,19 +151,33 @@ def dict_to_issue(d: dict) -> Issue:
         severity=Severity(d["severity"]),
         suggestion=d.get("suggestion", ""),
         context=d.get("context", ""),
+        is_new=d.get("is_new", False),
     )
 
 
-def save_scan_result(result: ScanResult):
+def save_scan_result(result: ScanResult, scanned_files: List[str] = None):
     data = load_data()
 
+    if scanned_files is None:
+        scanned_files = []
+
+    scanned_file_set = set(scanned_files)
+
     chars_dict = {}
+    for name, char in data["characters"].items():
+        chars_dict[name] = char
     for name, char in result.characters.items():
         if name in data["characters"]:
             existing = dict_to_character(data["characters"][name])
             existing.aliases = list(set(existing.aliases + char.aliases))
-            existing.chapters = list(set(existing.chapters + char.chapters))
-            existing.appearances = list(set(existing.appearances + char.appearances))
+            existing.chapters = [c for c in existing.chapters]
+            for ch in char.chapters:
+                if ch not in existing.chapters:
+                    existing.chapters.append(ch)
+            existing.appearances = [a for a in existing.appearances if a[0] not in scanned_file_set]
+            for a in char.appearances:
+                if a not in existing.appearances:
+                    existing.appearances.append(a)
             if char.first_appearance and (not existing.first_appearance or char.first_appearance[1] < existing.first_appearance[1]):
                 existing.first_appearance = char.first_appearance
             if char.age is not None:
@@ -175,10 +190,15 @@ def save_scan_result(result: ScanResult):
     data["characters"] = chars_dict
 
     terms_dict = {}
+    for word, term_item in data["terms"].items():
+        terms_dict[word] = term_item
     for word, term_item in result.terms.items():
         if word in data["terms"]:
             existing = dict_to_term(data["terms"][word])
-            existing.occurrences = list(set(existing.occurrences + term_item.occurrences))
+            existing.occurrences = [o for o in existing.occurrences if o[0] not in scanned_file_set]
+            for o in term_item.occurrences:
+                if o not in existing.occurrences:
+                    existing.occurrences.append(o)
             if term_item.description:
                 existing.description = term_item.description
             terms_dict[word] = term_to_dict(existing)
@@ -186,19 +206,17 @@ def save_scan_result(result: ScanResult):
             terms_dict[word] = term_to_dict(term_item)
     data["terms"] = terms_dict
 
-    existing_events = [dict_to_time_event(e) for e in data["time_events"]]
-    all_events = existing_events + result.time_events
-    data["time_events"] = [time_event_to_dict(e) for e in all_events]
+    data["time_events"] = [e for e in data["time_events"] if dict_to_time_event(e).file not in scanned_file_set]
+    for event in result.time_events:
+        data["time_events"].append(time_event_to_dict(event))
 
-    existing_chapters = [dict_to_chapter(c) for c in data["chapters"]]
-    existing_titles = {(c.file, c.title) for c in existing_chapters}
+    data["chapters"] = [c for c in data["chapters"] if dict_to_chapter(c).file not in scanned_file_set]
     for ch in result.chapters:
-        key = (ch.file, ch.title)
-        if key not in existing_titles:
-            existing_chapters.append(ch)
-    data["chapters"] = [chapter_to_dict(c) for c in existing_chapters]
+        data["chapters"].append(chapter_to_dict(ch))
 
-    data["issues"] = [issue_to_dict(i) for i in result.issues]
+    data["issues"] = [i for i in data["issues"] if dict_to_issue(i).file not in scanned_file_set]
+    for issue in result.issues:
+        data["issues"].append(issue_to_dict(issue))
 
     save_data(data)
 

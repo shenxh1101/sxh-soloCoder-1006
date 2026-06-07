@@ -137,12 +137,18 @@ def find_items(text: str) -> List[str]:
     return list(set(items))
 
 
-def detect_name_variations(names: List[str], text: str, file: str, line: int, issues: List[Issue]):
-    for name in names:
+def detect_name_variations(names: List[str], text: str, file: str, line: int, issues: List[Issue], seen: set, previous_lines: int = 0):
+    unique_names = list(set(names))
+    is_new_line = line > previous_lines
+    for name in unique_names:
         if len(name) >= 2:
             for prefix in NAME_PREFIXES:
                 variant = prefix + name[1:]
                 if variant in text and variant != name:
+                    key = (name, variant)
+                    if key in seen:
+                        continue
+                    seen.add(key)
                     issues.append(Issue(
                         type="称谓变化",
                         message=f"发现可能的称谓变体: '{name}' vs '{variant}'",
@@ -151,10 +157,15 @@ def detect_name_variations(names: List[str], text: str, file: str, line: int, is
                         severity=Severity.WARNING,
                         suggestion=f"确认 '{variant}' 是否是 '{name}' 的别名，如果是请使用 role --add-alias 添加",
                         context=text.strip()[:50],
+                        is_new=is_new_line,
                     ))
             for honor in HONORIFICS:
                 variant = name + honor
                 if variant in text:
+                    key = (name, variant)
+                    if key in seen:
+                        continue
+                    seen.add(key)
                     issues.append(Issue(
                         type="称谓变化",
                         message=f"发现带尊称的称谓: '{name}' -> '{variant}'",
@@ -163,6 +174,7 @@ def detect_name_variations(names: List[str], text: str, file: str, line: int, is
                         severity=Severity.INFO,
                         suggestion=f"确认 '{variant}' 是否指代 '{name}'",
                         context=text.strip()[:50],
+                        is_new=is_new_line,
                     ))
 
 
@@ -182,6 +194,7 @@ def scan_file(file_path: str, result: ScanResult, existing_data: dict, new_only:
 
     all_names = list(existing_data.get("characters", {}).keys())
     all_terms = list(existing_data.get("terms", {}).keys())
+    name_variation_seen = set()
 
     for line_idx, line in enumerate(lines):
         if line_idx < start_line:
@@ -247,6 +260,7 @@ def scan_file(file_path: str, result: ScanResult, existing_data: dict, new_only:
                 result.characters[name2].relationships[reverse_rel] = name1
 
         age_mentions = find_age_mentions(line, file_path, line_num)
+        is_new_line = line_idx >= previous_lines
         for name, age, ln in age_mentions:
             if name in result.characters:
                 if result.characters[name].age is not None and result.characters[name].age != age:
@@ -258,6 +272,7 @@ def scan_file(file_path: str, result: ScanResult, existing_data: dict, new_only:
                         severity=Severity.ERROR,
                         suggestion=f"请核对 '{name}' 的正确年龄",
                         context=line.strip()[:50],
+                        is_new=is_new_line,
                     ))
                 else:
                     result.characters[name].age = age
@@ -303,8 +318,7 @@ def scan_file(file_path: str, result: ScanResult, existing_data: dict, new_only:
             if occurrence not in term.occurrences:
                 term.occurrences.append(occurrence)
 
-        detect_name_variations(list(result.characters.keys()), line, file_path, line_num, result.issues)
-        detect_name_variations(all_names, line, file_path, line_num, result.issues)
+        detect_name_variations(list(result.characters.keys()) + all_names, line, file_path, line_num, result.issues, name_variation_seen, previous_lines)
 
         for name in all_names:
             if name in line:
@@ -342,12 +356,19 @@ def scan_path(path: str, output_file: str = None, new_only: bool = False) -> Sca
         return ScanResult()
 
     existing_data = load_data()
+    baseline_scanned_files = dict(existing_data.get("scanned_files", {}))
     result = ScanResult()
 
     print(f"开始扫描 {len(files)} 个文件...")
     for file_path in files:
         print(f"  扫描: {os.path.basename(file_path)}")
         scan_file(file_path, result, existing_data, new_only)
+
+    from .commands.time_cmd import detect_contradictions
+    time_events = result.time_events
+    characters_list = list(result.characters.values())
+    time_issues = detect_contradictions(time_events, characters_list, baseline_scanned_files)
+    result.issues.extend(time_issues)
 
     print(f"\n扫描完成:")
     print(f"  发现角色: {len(result.characters)} 个")
@@ -357,7 +378,7 @@ def scan_path(path: str, output_file: str = None, new_only: bool = False) -> Sca
     print(f"  发现问题: {len(result.issues)} 个")
 
     from .storage import save_scan_result
-    save_scan_result(result)
+    save_scan_result(result, files)
 
     if output_file:
         import json

@@ -59,6 +59,7 @@ class Issue:
     severity: Severity
     suggestion: str = ""
     context: str = ""
+    is_new: bool = False
 
 
 @dataclass
